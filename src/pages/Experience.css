@@ -1,0 +1,232 @@
+/* ===== STORY CARDS ===== */
+.exp-stories {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.exp-story {
+  position: relative;
+  display: flex;
+}
+
+.exp-story__accent {
+  width: 4px;
+  flex-shrink: 0;
+  background: linear-gradient(to bottom, var(--accent), var(--accent-alt));
+  border-radius: 4px 0 0 4px;
+}
+
+.exp-story__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 32px;
+  padding: 32px;
+  flex: 1;
+}
+
+.exp-story__info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-story__role {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.exp-story__company {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.exp-story__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exp-story__meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Metric Highlights */
+.exp-story__metrics {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.exp-story__metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.04), rgba(167, 139, 250, 0.04));
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  min-width: 70px;
+}
+
+.exp-story__metric-num {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.exp-story__metric-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Details column */
+.exp-story__details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-story__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-story__list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.925rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.exp-story__list li::before {
+  content: '\2665';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0.75rem;
+  color: var(--accent);
+  line-height: 1.7;
+}
+
+.exp-story__expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 0;
+  transition: color 0.2s ease;
+}
+
+.exp-story__expand:hover {
+  color: var(--accent-hover);
+}
+
+.exp-story__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* ===== ACHIEVEMENT PIN CARDS ===== */
+.exp-achievements-masonry {
+  position: relative;
+  z-index: 1;
+}
+
+.exp-pin {
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.exp-pin--featured {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.06), rgba(167, 139, 250, 0.06));
+  padding: 36px 24px;
+}
+
+.exp-pin__counter {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #EC4899, #A78BFA);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.exp-pin--featured .exp-pin__counter {
+  font-size: 2.75rem;
+}
+
+.exp-pin__text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .exp-story__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .exp-story__metrics {
+    flex-direction: row;
+  }
+
+  .exp-pin {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .exp-story__grid {
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .exp-story__metrics {
+    flex-direction: column;
+  }
+
+  .exp-pin {
+    padding: 18px 14px;
+  }
+
+  .exp-pin__counter {
+    font-size: 1.8rem;
+  }
+}

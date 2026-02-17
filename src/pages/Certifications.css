@@ -1,0 +1,444 @@
+/* ===== HIGHLIGHT COUNTERS ===== */
+.cert-highlights {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-bottom: 56px;
+  position: relative;
+  z-index: 1;
+}
+
+.cert-highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cert-highlight__num {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cert-highlight__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-tertiary);
+}
+
+/* ===== SECTION SPACING ===== */
+.cert-section {
+  margin-bottom: 56px;
+  position: relative;
+  z-index: 1;
+}
+
+.cert-section__header {
+  margin-bottom: 28px;
+}
+
+/* ===== FOLIO CARDS (Certifications) ===== */
+.cert-folio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cert-folio__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  background: #fff;
+  border-radius: var(--radius-pin);
+  box-shadow: var(--shadow-pin);
+  overflow: hidden;
+  cursor: default;
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.cert-folio__card:hover {
+  box-shadow: var(--shadow-pin-hover);
+  transform: translateY(-3px);
+}
+
+/* Top ribbon accent bar */
+.cert-folio__ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cert-color), color-mix(in srgb, var(--cert-color) 50%, var(--accent-alt)));
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.cert-folio__card:hover .cert-folio__ribbon {
+  opacity: 1;
+}
+
+/* Large faded number */
+.cert-folio__num {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--cert-color);
+  opacity: 0.12;
+  line-height: 1;
+  min-width: 56px;
+  text-align: center;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  user-select: none;
+}
+
+.cert-folio__card:hover .cert-folio__num {
+  opacity: 0.3;
+  transform: scale(1.06);
+}
+
+/* Seal/badge icon */
+.cert-folio__seal {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cert-color) 10%, transparent);
+  color: var(--cert-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.cert-folio__card:hover .cert-folio__seal {
+  background: color-mix(in srgb, var(--cert-color) 18%, transparent);
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* Body text */
+.cert-folio__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cert-folio__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  line-height: 1.35;
+  transition: color 0.3s ease;
+}
+
+.cert-folio__card:hover .cert-folio__title {
+  color: var(--cert-color);
+}
+
+.cert-folio__meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cert-folio__issuer {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.cert-folio__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  padding: 2px 10px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-full);
+}
+
+/* Arrow link */
+.cert-folio__arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.cert-folio__card:hover .cert-folio__arrow {
+  border-color: var(--cert-color);
+  color: var(--cert-color);
+  background: color-mix(in srgb, var(--cert-color) 8%, transparent);
+}
+
+/* ===== JOURNEY CARDS (Internships) ===== */
+.cert-journey {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 32px;
+}
+
+/* Vertical connecting line */
+.cert-journey__line {
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent-alt), transparent);
+  border-radius: 2px;
+}
+
+.cert-journey__card {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  padding: 24px 0;
+}
+
+.cert-journey__card + .cert-journey__card {
+  border-top: 1px solid var(--border-light);
+}
+
+/* Dot on the line */
+.cert-journey__dot {
+  position: absolute;
+  left: -32px;
+  top: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 4px var(--bg-primary), var(--shadow-accent);
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.cert-journey__card:hover .cert-journey__dot {
+  transform: scale(1.12);
+}
+
+/* Content */
+.cert-journey__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 20px;
+}
+
+.cert-journey__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cert-journey__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.cert-journey__duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  padding: 3px 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.cert-journey__company {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.cert-journey__desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+/* ===== BADGE TOKENS (Validated Skills) ===== */
+.cert-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.cert-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pin);
+  box-shadow: var(--shadow-pin);
+  transition: all 0.35s ease;
+  cursor: default;
+}
+
+.cert-badge:hover {
+  box-shadow: var(--shadow-pin-hover);
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.cert-badge__check {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.cert-badge:hover .cert-badge__check {
+  transform: scale(1.2);
+}
+
+.cert-badge__text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  white-space: nowrap;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .cert-highlights {
+    gap: 28px;
+  }
+
+  .cert-highlight__num {
+    font-size: 2.2rem;
+  }
+
+  .cert-folio__card {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .cert-folio__num {
+    font-size: 1.8rem;
+    min-width: 40px;
+  }
+
+  .cert-folio__seal {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cert-folio__title {
+    font-size: 0.95rem;
+  }
+
+  .cert-folio__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .cert-journey {
+    padding-left: 28px;
+  }
+
+  .cert-journey__dot {
+    left: -28px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .cert-journey__content {
+    padding-left: 14px;
+  }
+
+  .cert-badges {
+    gap: 10px;
+  }
+
+  .cert-badge {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cert-highlights {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .cert-highlight__num {
+    font-size: 1.8rem;
+  }
+
+  .cert-highlight__label {
+    font-size: 0.68rem;
+  }
+
+  .cert-folio__num {
+    display: none;
+  }
+
+  .cert-folio__card {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .cert-folio__arrow {
+    display: none;
+  }
+
+  .cert-journey__top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .cert-badge {
+    width: 100%;
+  }
+
+  .cert-badge__text {
+    white-space: normal;
+  }
+}
